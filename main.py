@@ -22,3 +22,91 @@ df['Prazo (dias)'] = pd.to_numeric(
     df['Prazo (dias)'],
     errors='coerce'
 )
+# KPIs
+
+total_demandas = len(df)
+
+total_temas = df['Tema'].nunique()
+
+prazo_medio = round(
+    df['Prazo (dias)'].mean(),
+    1
+)
+
+prazo_mediano = int(
+    df['Prazo (dias)'].median()
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "Demandas",
+    total_demandas
+)
+
+col2.metric(
+    "Temas",
+    total_temas
+)
+
+col3.metric(
+    "Prazo Médio",
+    prazo_medio
+)
+
+col4.metric(
+    "Prazo Mediano",
+    prazo_mediano
+)
+# Temas mais demandados
+
+tema = (
+    df['Tema']
+    .value_counts()
+    .head(10)
+)
+
+fig_tema = px.bar(
+    x=tema.values,
+    y=tema.index,
+    orientation='h',
+    title='Top 10 Temas Demandados'
+)
+
+st.plotly_chart(
+    fig_tema,
+    width='stretch'
+)
+entrada_mes = (
+    df['Mês/Ano Entrada']
+    .value_counts()
+    .reset_index()
+)
+
+entrada_mes.columns = [
+    'MesAno',
+    'Quantidade'
+]
+
+entrada_mes['MesAno'] = pd.to_datetime(
+    entrada_mes['MesAno'],
+    format='%m/%Y'
+)
+
+entrada_mes = (
+    entrada_mes
+    .sort_values('MesAno')
+)
+
+fig_mes = px.line(
+    entrada_mes,
+    x='MesAno',
+    y='Quantidade',
+    markers=True,
+    title='Demandas Recebidas por Mês'
+)
+
+st.plotly_chart(
+    fig_mes,
+    width='stretch'
+)
