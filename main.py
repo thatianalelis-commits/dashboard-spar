@@ -103,38 +103,14 @@ fig_mes = px.line(
     title='Demandas Recebidas por Mês'
 )
 
-col1, col2 = st.columns(2)
+# ------------------------------
+# PRODUTOS ENTREGUES
+# ------------------------------
 
-with col1:
-    st.plotly_chart(
-        fig_tema,
-        width='stretch'
-    )
-
-with col2:
-    st.plotly_chart(
-        fig_produto,
-        width='stretch'
-    )
-col1, col2, col3, col4 = st.columns([1,1,1,1])
-col1.metric("📄 Demandas", total_demandas)
-
-col2.metric("📚 Temas", total_temas)
-
-col3.metric("⏱️ Prazo Médio", prazo_medio)
-
-col4.metric("⚡ Prazo Mediano", prazo_mediano)
-col1, col2 = st.columns(2)
-
-with col1:
-    st.plotly_chart(fig_tema)
-
-with col2:
-    st.plotly_chart(fig_produto)
 produto = (
     df['Produto Entregue']
-      .value_counts()
-      .reset_index()
+    .value_counts()
+    .reset_index()
 )
 
 produto.columns = [
@@ -148,8 +124,14 @@ fig_produto = px.pie(
     names='Produto',
     title='Produtos Entregues'
 )
+
 fig_produto.update_traces(
-    textinfo='label+percent+value')
+    textinfo='label+percent+value'
+)
+
+# ------------------------------
+# TEMAS + PRODUTOS
+# ------------------------------
 
 col1, col2 = st.columns(2)
 
@@ -164,6 +146,20 @@ with col2:
         fig_produto,
         width='stretch'
     )
+
+# ------------------------------
+# DEMANDAS POR MÊS
+# ------------------------------
+
+st.plotly_chart(
+    fig_mes,
+    width='stretch'
+)
+
+# ------------------------------
+# PRAZO MÉDIO POR TEMA
+# ------------------------------
+
 prazo_tema = (
     df.groupby('Tema')
     ['Prazo (dias)']
@@ -177,6 +173,16 @@ fig_prazo = px.bar(
     orientation='h',
     title='Prazo Médio por Tema'
 )
+
+st.plotly_chart(
+    fig_prazo,
+    width='stretch'
+)
+
+# ------------------------------
+# TOP 10 MAIORES PRAZOS
+# ------------------------------
+
 top10 = (
     df.sort_values(
         'Prazo (dias)',
