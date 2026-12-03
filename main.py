@@ -160,7 +160,7 @@ fig_produto = px.pie(
     names='Produto',
     title='Produtos Entregues'
 )
-fig_produto.update_traces(
+fig_produto.update_traces()
     textinfo='label+percent+value'
 prazo_tema = (
     df.groupby('Tema')
