@@ -72,19 +72,7 @@ fig_tema = px.bar(
     orientation='h',
     title='Top 10 Temas Demandados'
 )
-col1, col2 = st.columns(2)
 
-with col1:
-    st.plotly_chart(
-        fig_tema,
-        width='stretch'
-    )
-
-with col2:
-    st.plotly_chart(
-        fig_produto,
-        width='stretch'
-    )
 
 entrada_mes = (
     df['Mês/Ano Entrada']
@@ -162,6 +150,20 @@ fig_produto = px.pie(
 )
 fig_produto.update_traces(
     textinfo='label+percent+value')
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.plotly_chart(
+        fig_tema,
+        width='stretch'
+    )
+
+with col2:
+    st.plotly_chart(
+        fig_produto,
+        width='stretch'
+    )
 prazo_tema = (
     df.groupby('Tema')
     ['Prazo (dias)']
